@@ -21,9 +21,9 @@ export async function createEnrollment(req: Request, res: Response) {
     }
 
     const enrollments: Enrollment[] = await readJSON("./src/data/enrollments.json");
-    const courses = await readJSON("./src/daa/courses.json");
+    const courses = await readJSON("./src/data/courses.json");
 
-    const courseExists = courses.find((courses: any) => courseExists.id === courseId);
+    const courseExists = courses.find((course: any) => course.id === courseId);
 
     if (!courseExists) {
         return res.status(400).json({
