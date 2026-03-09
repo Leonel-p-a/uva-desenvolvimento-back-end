@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "name": "Desenvolvimento Front-End com React.js"
+    },
+    {
+        "id": 2,
+        "name": "Desenvolvimento Back-End com Node.js"
+    },
+    {
+        "id": 3,
+        "name": "Programação Orientada a Objetos"
+    },
+    {
+        "id": 4,
+        "name": "Modelagem de Banco de Dados Relacional"
+    },
+    {
+        "id": 5,
+        "name": "Lógica de Programação"
+    },
+    {
+        "id": 6,
+        "name": "Desenvolvimento Fullstack Angular + Java"
+    }
+]
