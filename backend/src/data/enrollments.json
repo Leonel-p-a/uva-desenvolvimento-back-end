@@ -1,1 +1,8 @@
-[]
+[
+    {
+        "id": 1,
+        "name": "Leonel Pereira de Almeida",
+        "email": "leonelalmeida.10.la@gmail.com",
+        "courseId": 1
+    }
+]

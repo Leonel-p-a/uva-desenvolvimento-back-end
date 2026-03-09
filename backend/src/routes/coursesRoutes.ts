@@ -3,6 +3,6 @@ import { getCourses } from "../controllers/coursesController.js";
 
 const router = Router();
 
-router.get("/courses", getCourses);
+router.get("/cursos", getCourses);
 
 export default router;
