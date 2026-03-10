@@ -6,5 +6,5 @@ export async function readJSON(path: string) {
 }
 
 export async function writeJSON(path: string, data: any) {
-    await fs.writeFile(path, JSON.stringify(data, null, 4))
+    await fs.writeFile(path, JSON.stringify(data, null, 4));
 }

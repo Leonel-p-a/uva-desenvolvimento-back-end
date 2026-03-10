@@ -4,7 +4,7 @@ const PORT = 3000;
 
 app.get('/', (req, res) => {
   res.send('API rodando')
-})
+});
 
 
 app.listen(PORT, () => {
