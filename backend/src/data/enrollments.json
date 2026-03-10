@@ -16,5 +16,17 @@
         "name": "Luciana Pereira de Almeida",
         "email": "luciana.lu@gmail.com",
         "courseId": 5
+    },
+    {
+        "id": 4,
+        "name": "Manuela Marcolino",
+        "email": "manu@gmail.com",
+        "courseId": 3
+    },
+    {
+        "id": 5,
+        "name": "Leonel Pereira de Almeida",
+        "email": "leonelalmeida.10.la@gmail.com",
+        "courseId": 2
     }
 ]
