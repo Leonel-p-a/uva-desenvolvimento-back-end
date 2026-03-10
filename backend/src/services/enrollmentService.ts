@@ -29,7 +29,7 @@ export async function createEnrollmentService(data: CreateEnrollmentDTO) {
     const alreadyEnrolled = enrollments.find((enrollment) => enrollment.email === email && enrollment.courseId === courseId);
 
     if (alreadyEnrolled) {
-        throw new AppError("Aluno já matriculado neste curso", 409);
+        throw new AppError("Aluno(a) já matriculado(a) neste curso", 409);
     }
 
     const newEnrollment: Enrollment = {

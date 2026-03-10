@@ -10,5 +10,11 @@
         "name": "Roberta Doralice",
         "email": "robertadora@gmail.com",
         "courseId": 1
+    },
+    {
+        "id": 3,
+        "name": "Luciana Pereira de Almeida",
+        "email": "luciana.lu@gmail.com",
+        "courseId": 5
     }
 ]
