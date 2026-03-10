@@ -4,5 +4,11 @@
         "name": "Leonel Pereira de Almeida",
         "email": "leonelalmeida.10.la@gmail.com",
         "courseId": 1
+    },
+    {
+        "id": 2,
+        "name": "Roberta Doralice",
+        "email": "robertadora@gmail.com",
+        "courseId": 1
     }
 ]

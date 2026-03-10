@@ -1,63 +1,25 @@
 import { Request, Response } from "express";
-import { readJSON, writeJSON } from "../utils/fileHandler.js";
-import { Enrollment } from "../interfaces/Enrollment.js";
+import { createEnrollmentService } from "../services/enrollmentService.js";
+import { AppError } from "../errors/AppError.js";
 
 export async function createEnrollment(req: Request, res: Response) {
   try {
-    const { name, email, courseId } = req.body;
-
-    if (!name || !email || !courseId) {
-      return res.status(400).json({
-        message: "Nome, e-mail e curso são obrigatórios"
-      });
-    }
-
-    const emailRegex = /\S+@\S+\.\S+/;
-
-    if(!emailRegex.test(email)) {
-        return res.status(400).json({
-            message: "E-mail inválido"
-        });
-    }
-
-    const enrollments: Enrollment[] = await readJSON("./src/data/enrollments.json");
-    const courses = await readJSON("./src/data/courses.json");
-
-    const courseExists = courses.find((course: any) => course.id === courseId);
-
-    if (!courseExists) {
-        return res.status(400).json({
-            message: "Curso não encontrado"
-        });
-    }
-
-    const alreadyEnrolled = enrollments.find((enrollment) => enrollment.email === email && enrollment.courseId === courseId);
-
-    if (alreadyEnrolled) {
-        return res.status(400).json({
-            message: "Aluno já matriculado neste curso"
-        });
-    }
-
-    const newEnrollment: Enrollment = {
-      id: enrollments.length + 1,
-      name,
-      email,
-      courseId
-    };
-
-    enrollments.push(newEnrollment);
-
-    await writeJSON("./src/data/enrollments.json", enrollments);
+    const result = await createEnrollmentService(req.body);
 
     return res.status(201).json({
       message: "Matrícula realizada com sucesso",
-      data: newEnrollment
+      data: result
     });
 
-  } catch (error) {
+  } catch (error: any) {
+    if (error instanceof AppError) {
+        return res.status(error.statusCode).json({
+            message: error.message
+        });
+    }
+
     return res.status(500).json({
-      message: "Erro ao realizar matrícula"
+      message: error.message
     });
   }
 }
